@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<title>میانبر تنظیمات گوشی</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Vazirmatn,Segoe UI,Tahoma,sans-serif;background:#0d1117;color:#e6edf3;min-height:100vh;padding:16px 12px 90px}
+.wrap{max-width:520px;margin:0 auto}
+header{text-align:center;margin-bottom:18px}
+header h1{font-size:1.25rem;color:#58a6ff}
+header p{font-size:.8rem;color:#8b949e;margin-top:6px;line-height:1.8}
+.search{width:100%;padding:13px 16px;border-radius:14px;border:1px solid #30363d;background:#161b22;color:#e6edf3;font-size:.95rem;margin-bottom:16px;outline:none}
+.search:focus{border-color:#58a6ff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:16px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transition:transform .1s,border-color .15s;color:inherit;text-decoration:none;-webkit-user-select:none;user-select:none}
+.tile:active{transform:scale(.94);border-color:#58a6ff}
+.tile .logo{font-size:1.7rem;line-height:1}
+.tile strong{font-size:.72rem;font-weight:600;text-align:center;line-height:1.5}
+.empty{display:none;text-align:center;color:#8b949e;padding:30px 0;font-size:.85rem}
+.note{margin-top:18px;background:#161b22;border:1px solid #30363d;border-radius:14px;padding:14px;font-size:.75rem;color:#8b949e;line-height:2}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#1f6feb;color:#fff;padding:12px 22px;border-radius:30px;font-size:.85rem;transition:transform .3s;z-index:9;white-space:nowrap;opacity:0;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>⚙️ میانبر تنظیمات گوشی</h1>
+    <p>روی هر گزینه بزنید تا مستقیم از مرورگر باز شود</p>
+  </header>
+
+  <input class="search" id="q" type="search" placeholder="جستجو… (مثلاً وای‌فای، بلوتوث)" oninput="filter(this.value)">
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">گزینه‌ای پیدا نشد.</div>
+
+  <div class="note">💡 اگر گزینه‌ای باز نشد، یعنی مرورگر یا نسخهٔ اندروید شما از آن پشتیبانی نمی‌کند. گزینه‌های «تنظیمات» تقریباً روی همهٔ گوشی‌های اندرویدی کار می‌کنند.</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// هر کاشی یک <a> واقعی است؛ کلیک کاربر مستقیم روی لینک intent انجام می‌شود
+// تا مرورگر (Chrome اندروید) آن را به‌عنوان حرکت واقعی کاربر قبول کند.
+const shortcuts=[
+ {n:'تنظیمات گوشی',e:'⚙️',u:'intent:#Intent;action=android.settings.SETTINGS;end'},
+ {n:'وای‌فای',e:'📶',u:'intent:#Intent;action=android.settings.WIFI_SETTINGS;end'},
+ {n:'بلوتوث',e:'🔵',u:'intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;end'},
+ {n:'مدیریت برنامه‌ها',e:'▦',u:'intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end'},
+ {n:'اطلاعات برنامه',e:'ⓘ',u:'intent:#Intent;action=android.settings.APPLICATION_DETAILS_SETTINGS;end'},
+ {n:'امنیت و قفل صفحه',e:'🔐',u:'intent:#Intent;action=android.settings.SECURITY_SETTINGS;end'},
+ {n:'نمایش و روشنایی',e:'☀️',u:'intent:#Intent;action=android.settings.DISPLAY_SETTINGS;end'},
+ {n:'صدا',e:'🔊',u:'intent:#Intent;action=android.settings.SOUND_SETTINGS;end'},
+ {n:'باتری',e:'🔋',u:'intent:#Intent;action=android.settings.BATTERY_SAVER_SETTINGS;end'},
+ {n:'زبان و ورودی',e:'⌨️',u:'intent:#Intent;action=android.settings.INPUT_METHOD_SETTINGS;end'},
+ {n:'تاریخ و ساعت',e:'⏰',u:'intent:#Intent;action=android.settings.DATE_SETTINGS;end'},
+ {n:'کارت SIM',e:'SIM',u:'intent:#Intent;action=android.settings.SIM_CARD_SETTINGS;end'},
+ {n:'داده‌های موبایل',e:'📡',u:'intent:#Intent;action=android.settings.DATA_ROAMING_SETTINGS;end'},
+ {n:'محل (GPS)',e:'📍',u:'intent:#Intent;action=android.settings.LOCATION_SOURCE_SETTINGS;end'},
+ {n:'ذخیره‌سازی',e:'💾',u:'intent:#Intent;action=android.settings.INTERNAL_STORAGE_SETTINGS;end'},
+ {n:'حساب‌ها',e:'👤',u:'intent:#Intent;action=android.settings.SYNC_SETTINGS;end'},
+ {n:'دسترس‌پذیری',e:'♿',u:'intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end'},
+ {n:'اپ‌های پیش‌فرض',e:'📌',u:'intent:#Intent;action=android.settings.HOME_SETTINGS;end'},
+ {n:'مجوزهای اپ',e:'✅',u:'intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end'},
+ {n:'راه‌اندازی مجدد/ریست',e:'♻️',u:'intent:#Intent;action=android.settings.RESET;end'},
+ {n:'دربارهٔ گوشی',e:'ℹ️',u:'intent:#Intent;action=android.settings.DEVICE_INFO_SETTINGS;end'},
+ {n:'ماشین‌حساب',e:'🧮',u:'intent://launch/#Intent;package=com.sec.android.app.popupcalculator;action=android.intent.action.MAIN;end'},
+ {n:'فایل‌ها',e:'📁',u:'intent:#Intent;action=android.settings.MANAGE_ALL_FILES_ACCESS_PERMISSION;end'},
+ {n:'Chrome',e:'🌐',u:'intent://launch/#Intent;package=com.android.chrome;action=android.intent.action.MAIN;end'},
+ {n:'YouTube',e:'▶️',u:'intent://launch/#Intent;package=com.google.android.youtube;action=android.intent.action.MAIN;end'},
+ {n:'Gmail',e:'✉️',u:'intent://launch/#Intent;package=com.google.android.gm;action=android.intent.action.MAIN;end'},
+ {n:'Google Maps',e:'🗺️',u:'intent://launch/#Intent;package=com.google.android.apps.maps;action=android.intent.action.MAIN;end'}
+];
+
+const grid=document.getElementById('grid');
+grid.innerHTML=shortcuts.map(s=>
+  `<a class="tile" data-name="${s.n}" href="${s.u}" onclick="toast('درخواست باز شدن ارسال شد…')">`+
+  `<span class="logo">${s.e}</span><strong>${s.n}</strong></a>`
+).join('');
+
+function filter(q){q=q.trim().toLowerCase();let n=0;[...grid.children].forEach(t=>{const ok=t.dataset.name.toLowerCase().includes(q);t.style.display=ok?'':'none';if(ok)n++;});document.getElementById('empty').style.display=n?'none':'block';}
+let tTimer;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove('show'),2500);}
+</script>
+</body>
+</html>

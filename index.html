@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لیست کامل میانبرهای تنظیمات</title>
+    <title>میانبر تنظیمات گوشی</title>
     <style>
         body { font-family: Tahoma, sans-serif; background-color: #f0f2f5; margin: 0; padding: 15px; color: #222; }
         .container { max-width: 500px; margin: auto; background: #fff; padding: 18px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
@@ -23,108 +23,78 @@
             font-weight: bold;
         }
         .item:active { background: #e2e6ea; }
-        .warning { background: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: 12px; border-radius: 8px; font-size: 12px; margin-top: 15px; line-height: 1.6; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h2>⚙️ لیست کامل تنظیمات و میانبرها</h2>
+    <h2>⚙️ لیست میانبرهای تنظیمات و برنامه‌ها</h2>
 
-    <a class="item" href="intent:#Intent;action=android.settings.SETTINGS;package=com.android.settings;end">
-        <span>⚙️ تنظیمات اصلی گوشی (Settings)</span>
+    <!-- باز کردن مستقیم تنظیمات اصلی -->
+    <a class="item" href="intent://com.android.settings/#Intent;scheme=android-app;end">
+        <span>⚙️ باز کردن تنظیمات اصلی (Settings)</span>
         <span>⬅️</span>
     </a>
 
-    <a class="item" href="intent:#Intent;action=android.settings.WIFI_SETTINGS;package=com.android.settings;end">
+    <!-- باز کردن فایل‌منیجر گوگل -->
+    <a class="item" href="intent://com.google.android.apps.nbu.files/#Intent;scheme=android-app;end">
+        <span>📂 فایل‌های گوگل (Files by Google)</span>
+        <span>⬅️</span>
+    </a>
+
+    <!-- باز کردن فایل‌منیجر سامسونگ -->
+    <a class="item" href="intent://com.sec.android.app.myfiles/#Intent;scheme=android-app;end">
+        <span>📁 فایل‌های من سامسونگ (My Files)</span>
+        <span>⬅️</span>
+    </a>
+
+    <!-- باز کردن تنظیمات وای‌فای -->
+    <a class="item" href="intent:#Intent;action=android.settings.WIFI_SETTINGS;end">
         <span>📶 تنظیمات وای‌فای (Wi-Fi)</span>
         <span>⬅️</span>
     </a>
 
-    <a class="item" href="intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;package=com.android.settings;end">
-        <span>🔵 تنظیمات بلوتوث (Bluetooth)</span>
-        <span>⬅️</span>
-    </a>
-
-    <a class="item" href="intent:#Intent;action=android.settings.DATA_ROAMING_SETTINGS;package=com.android.settings;end">
-        <span>📡 اینترنت همراه و سیم‌کارت (Mobile Network)</span>
-        <span>⬅️</span>
-    </a>
-
-    <a class="item" href="intent:#Intent;action=android.settings.AIRPLANE_MODE_SETTINGS;package=com.android.settings;end">
-        <span>✈️ حالت هواپیما (Airplane Mode)</span>
-        <span>⬅️</span>
-    </a>
-
-    <a class="item" href="intent:#Intent;action=android.settings.DISPLAY_SETTINGS;package=com.android.settings;end">
-        <span>🔆 صفحه نمایش و روشنایی (Display)</span>
-        <span>⬅️</span>
-    </a>
-
-    <a class="item" href="intent:#Intent;action=android.settings.SOUND_SETTINGS;package=com.android.settings;end">
-        <span>🔊 صدا و لرزش (Sound & Vibration)</span>
-        <span>⬅️</span>
-    </a>
-
-    <a class="item" href="intent:#Intent;action=android.settings.APPLICATION_SETTINGS;package=com.android.settings;end">
+    <!-- باز کردن مدیریت برنامه‌ها -->
+    <a class="item" href="intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end">
         <span>📱 مدیریت برنامه‌ها (Apps)</span>
         <span>⬅️</span>
     </a>
 
-    <a class="item" href="intent:#Intent;action=android.settings.INTERNAL_STORAGE_SETTINGS;package=com.android.settings;end">
-        <span>💾 حافظه داخلی (Storage)</span>
-        <span>⬅️</span>
-    </a>
-
-    <a class="item" href="intent:#Intent;action=android.settings.SECURITY_SETTINGS;package=com.android.settings;end">
+    <!-- باز کردن امنیت و قفل صفحه -->
+    <a class="item" href="intent:#Intent;action=android.settings.SECURITY_SETTINGS;end">
         <span>🔒 امنیت و قفل صفحه (Security)</span>
         <span>⬅️</span>
     </a>
 
-    <a class="item" href="intent:#Intent;action=android.settings.PRIVACY_SETTINGS;package=com.android.settings;end">
-        <span>🛡️ حریم خصوصی (Privacy)</span>
-        <span>⬅️</span>
-    </a>
-
-    <a class="item" href="intent:#Intent;action=android.settings.LOCATION_SOURCE_SETTINGS;package=com.android.settings;end">
-        <span>📍 مکان‌یاب / جی‌پی‌اس (Location)</span>
-        <span>⬅️</span>
-    </a>
-
-    <a class="item" href="intent:#Intent;action=android.settings.SYNC_SETTINGS;package=com.android.settings;end">
+    <!-- باز کردن حساب‌های کاربری -->
+    <a class="item" href="intent:#Intent;action=android.settings.SYNC_SETTINGS;end">
         <span>👤 حساب‌های کاربری (Accounts)</span>
         <span>⬅️</span>
     </a>
 
-    <a class="item" href="intent:#Intent;action=android.settings.LOCALE_SETTINGS;package=com.android.settings;end">
-        <span>🌐 زبان و کیبورد (Language)</span>
-        <span>⬅️</span>
-    </a>
-
-    <a class="item" href="intent:#Intent;action=android.settings.DATE_SETTINGS;package=com.android.settings;end">
-        <span>🕒 تاریخ و ساعت (Date & Time)</span>
-        <span>⬅️</span>
-    </a>
-
-    <a class="item" href="intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;package=com.android.settings;end">
+    <!-- باز کردن دسترسی‌پذیری -->
+    <a class="item" href="intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end">
         <span>♿ دسترسی‌پذیری (Accessibility)</span>
         <span>⬅️</span>
     </a>
 
-    <a class="item" href="intent:#Intent;action=android.settings.APPLICATION_DEVELOPMENT_SETTINGS;package=com.android.settings;end">
-        <span>🛠️ گزینه‌های برنامه‌نویس (Developer Options)</span>
+    <!-- باز کردن تنظیمات گوگل -->
+    <a class="item" href="intent:#Intent;action=com.google.android.gms.settings.ADM_SETTINGS;end">
+        <span>🌐 تنظیمات گوگل (Google Settings)</span>
         <span>⬅️</span>
     </a>
 
-    <a class="item" href="intent:#Intent;action=android.settings.DEVICE_INFO_SETTINGS;package=com.android.settings;end">
-        <span>ℹ️ درباره تلفن (About Phone)</span>
+    <!-- باز کردن فروشگاه گوگل پلی -->
+    <a class="item" href="intent://com.android.vending/#Intent;scheme=android-app;end">
+        <span>▶️ گوگل پلی (Google Play)</span>
         <span>⬅️</span>
     </a>
 
-    <div class="warning">
-        ⚠️ <b>نکته بسیار مهم برای باز شدن دکمه‌ها:</b><br>
-        این لینک‌ها فقط در مرورگر <b>Google Chrome</b> اصلی کار می‌کنند. اگر لینک را داخل تلگرام، واتساپ یا مرورگر خود گوشی (مثل مرورگر شیائومی یا سامسونگ) باز کنید، سیستم اجازه اجرای دکمه‌ها را نمی‌دهد. حتماً لینک سایت را کپی کرده و مستقیماً در برنامه <b>Chrome</b> باز کنید.
-    </div>
+    <!-- باز کردن شماره‌گیر گوشی -->
+    <a class="item" href="tel:*#*#4636#*#*">
+        <span>📞 کد تست گوشی (*#*#4636#*#*)</span>
+        <span>⬅️</span>
+    </a>
 </div>
 
 </body>
